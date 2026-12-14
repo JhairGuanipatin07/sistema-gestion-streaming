@@ -1,19 +1,22 @@
-# Sistema de Gestión de Streaming - Avance de Desarrollo (Autónomo 2)
+Markdown
+# Sistema de Gestión de Streaming (Proyecto Final - POO en Go)
 
-## 1. Descripción del Avance
-En esta etapa se implementa el núcleo lógico del sistema en lenguaje **Go**, trasladando la planificación modular del Autónomo 1 hacia estructuras de datos y programación orientada a objetos mediante `struct`, paquetes encapsulados, manejo de errores e interfaces.
+**Integrantes:**
+* Jhair Guanipatin
 
-## 2. Estructura de Clases (Structs) y Paquetes
-* **Paquete `streaming` (`modelos.go`):**
-  * **`Pelicula`:** Modela las películas del catálogo. Sus campos (`id`, `titulo`, `genero`, `precioBase`, `disponible`) están encapsulados (inicial en minúscula) para evitar modificaciones no autorizadas desde el paquete `main`.
-  * **`Serie`:** Modela series por temporadas con atributos privados (`id`, `titulo`, `temporadas`, `costoTemp`).
-  * **Constructores (`NuevaPelicula`, `NuevaSerie`):** Centralizan la creación de objetos validando reglas de negocio (IDs positivos, títulos no vacíos, precios válidos) y retornando errores explícitos mediante el paquete `errors`.
-  * **Métodos Setters (`ActualizarPrecio`):** Permiten modificar el estado interno de los objetos de forma controlada previa validación.
-* **Paquete `streaming` (`interfaces.go`):**
-  * **Interfaz `Reproducible`:** Define los métodos `ObtenerDetalle()` y `CalcularCostoAlquiler()`. Tanto `Pelicula` como `Serie` implementan esta interfaz de forma implícita.
-* **Paquete `main` (`main.go`):**
-  * Gestiona un `slice` de tipo `[]streaming.Reproducible` para almacenar dinámicamente los contenidos y demostrar polimorfismo en la función `MostrarCatalogo`.
+**Fecha:** 13 de diciembre de 2026
 
-## 3. Funcionalidades Pendientes (Para Entrega Final)
-* Conexión de los servicios mediante endpoints HTTP / JSON (Unidad 4).
-* Módulo de gestión de suscripciones de usuarios y registro de historial de reproducción.
+## Objetivo del Programa
+Integrar los conocimientos de las cuatro unidades de Programación Orientada a Objetos en Go mediante un sistema de gestión de plataforma de streaming que administra películas, series, usuarios y reproducciones, incorporando concurrencia (*goroutines*, canales y `sync.Mutex`) y ocho servicios web con serialización **JSON**.
+
+## Principales Funcionalidades
+* **Modelado y Encapsulación (`streaming/modelos.go`):** Estructuras `Pelicula`, `Serie`, `Usuario` y `RegistroReproduccion` con validaciones, constructores y etiquetas JSON.
+* **Interfaces (`streaming/interfaces.go`):** Contrato `Reproducible` implementado por películas y series para obtener detalles y calcular costos de alquiler.
+* **Concurrencia (`streaming/servicio.go`):** Procesamiento concurrente de eventos mediante canales, *goroutines*, `sync.WaitGroup` y sincronización segura con `sync.Mutex`.
+* **Servicios Web y Serialización JSON (`main.go`):** Servidor HTTP en `http://localhost:8080` con 8 servicios web para consultar, crear, actualizar, eliminar y reproducir contenido devolviendo respuestas en formato JSON.
+
+## Cómo Ejecutar el Proyecto
+1. Abre la terminal en la carpeta raíz del proyecto (`sistema-streaming`).
+2. Verifica que `go.mod` tenga `go 1.27` y ejecuta:
+   ```bash
+   go run main.go
